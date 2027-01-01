@@ -1,0 +1,30 @@
+services:
+  database:
+    image: mysql:8.4
+    container_name: siege-market-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: siegepassword
+      MYSQL_DATABASE: siege_market
+    ports:
+      - "3306:3306"
+    volumes:
+      - siege-market-data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    container_name: siege-market-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: database
+      DB_USER: root
+      DB_PASSWORD: siegepassword
+      DB_NAME: siege_market
+    depends_on:
+      - database
+
+volumes:
+  siege-market-data:
+    external: true

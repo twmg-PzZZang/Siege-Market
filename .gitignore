@@ -2,3 +2,8 @@ node_modules/
 .env
 .DS_Store
 dist/
+# Backend dependencies
+backend/node_modules/
+
+# Local database backup
+siege-market-backup.sql
